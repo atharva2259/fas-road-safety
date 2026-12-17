@@ -1,0 +1,6 @@
+{
+  "name": "Family Alert System (FAS)",
+  "description": "Behavioral road safety platform and live ANPR-to-SMS simulator replacing impersonal fines with compassionate family accountability.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

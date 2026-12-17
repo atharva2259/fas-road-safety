@@ -1,0 +1,478 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alert Detection Detail &amp; Actions — Family Alert System (FAS)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3c3d1f0f65471a9b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#00164E',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'surface-dark': '#0F172A',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'safe': '#059669',
+        'on-safe': '#002114',
+        'safe-container': '#ECFDF5',
+        'on-safe-container': '#003825',
+        'caution': '#D97706',
+        'on-caution': '#2F1500',
+        'caution-container': '#FFEDE3',
+        'on-caution-container': '#4D2600',
+        'alert': '#DC2626',
+        'on-alert': '#FFFFFF',
+        'alert-container': '#FFEDEA',
+        'on-alert-container': '#690005',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0B1120',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-surface': '#0B1120',
+        'dark-surface-card': '#111827',
+        'dark-surface-subtle': '#1E293B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-on-surface-muted': '#64748B',
+        'dark-outline': '#334155',
+        'dark-outline-variant': '#1E293B',
+        'dark-safe': '#34D399',
+        'dark-on-safe': '#022C22',
+        'dark-safe-container': '#064E3B',
+        'dark-on-safe-container': '#A7F3D0',
+        'dark-caution': '#FBBF24',
+        'dark-on-caution': '#451A03',
+        'dark-caution-container': '#78350F',
+        'dark-on-caution-container': '#FDE68A',
+        'dark-alert': '#F87171',
+        'dark-on-alert': '#450A0A',
+        'dark-alert-container': '#7F1D1D',
+        'dark-on-alert-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR (Shell Parity with FamilyAlertSystem.html) -->
+  <header class="sticky top-0 z-30 h-16 bg-surface-card dark:bg-dark-surface-card border-b border-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto h-full px-gutter-md md:px-page-margin flex items-center justify-between gap-gutter-lg">
+      <a href="../fas-platform/FamilyAlertSystem.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary dark:focus-visible:outline-dark-primary rounded-sm">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+          <rect x="1" y="1" width="26" height="26" rx="6" fill="#1E3A8A"></rect>
+          <path d="M8 14.5C8 11.4624 10.4624 9 13.5 9H14.5C17.5376 9 20 11.4624 20 14.5V19H8V14.5Z" stroke="#FFFFFF" stroke-width="1.5"></path>
+          <circle cx="14" cy="14" r="2" fill="#FFFFFF"></circle>
+        </svg>
+        <div class="flex items-baseline gap-2">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-dark-on-surface tracking-tight">FAS</span>
+          <span data-design-text-token="body-sm" class="hidden sm:inline font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Family Alert System</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="../fas-platform/FamilyAlertSystem.html#simulator" class="font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Live Simulator</span>
+        </a>
+        <a href="../fas-platform/FamilyAlertSystem.html#dashboard" class="font-label text-label-lg text-primary dark:text-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Tracking Dashboard</span>
+        </a>
+        <a href="../fas-platform/FamilyAlertSystem.html#architecture" class="font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">How It Works</span>
+        </a>
+        <a href="../fas-platform/FamilyAlertSystem.html#privacy" class="font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Privacy &amp; Policy</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden 2xl:inline-flex items-center gap-1.5 bg-surface-subtle dark:bg-dark-surface-subtle text-on-surface-variant dark:text-dark-on-surface-variant border border-outline-variant dark:border-dark-outline-variant px-3 py-1 rounded-full shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-safe dark:bg-dark-safe" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Zero-Hardware Integration</span>
+        </span>
+
+        <div role="group" aria-label="Color theme" class="inline-flex items-center p-0.5 rounded bg-surface-subtle dark:bg-dark-surface-subtle border border-outline-variant dark:border-dark-outline-variant shrink-0">
+          <button id="theme-btn-light" type="button" onclick="setTheme(&#39;light&#39;)" aria-pressed="false" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">light_mode</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline">Light</span>
+          </button>
+          <button id="theme-btn-dark" type="button" onclick="setTheme(&#39;dark&#39;)" aria-pressed="true" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-label text-label-sm bg-surface-card dark:bg-dark-surface-card text-on-surface dark:text-dark-on-surface shadow-sm transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">dark_mode</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline">Dark</span>
+          </button>
+        </div>
+
+        <a href="../fas-platform/FamilyAlertSystem.html#simulator" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary px-4 py-2 rounded border border-primary dark:border-dark-primary hover:bg-on-primary-container dark:hover:bg-dark-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Run Simulation</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-8 flex flex-col gap-gutter-xl">
+
+    <!-- Contextual Breadcrumb & Back Link -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="../fas-platform/FamilyAlertSystem.html#dashboard" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back to Tracking Dashboard</span>
+      </a>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+        RECORD ID: FAS-2026-094218 · 30-DAY RETENTION
+      </span>
+    </div>
+
+    <!-- Item Header & Key Actions Bar -->
+    <section class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="inline-flex items-center gap-2 bg-surface dark:bg-dark-surface border border-outline dark:border-dark-outline px-3 py-1 rounded-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary dark:text-dark-primary">IND</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface dark:text-dark-on-surface tabular-nums">UP 32 AB 1234</span>
+            </div>
+            <span id="detail-tier-badge" data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-safe-container dark:bg-dark-safe-container text-on-safe-container dark:text-dark-on-safe-container font-label text-label-sm">
+              1st Monthly Alert · Non-Penal (₹0)
+            </span>
+            <span id="detail-status-badge" role="status" class="inline-flex items-center gap-1.5 bg-surface-subtle dark:bg-dark-surface-subtle text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant px-2.5 py-1 rounded-sm">
+              <span id="detail-status-dot" class="w-1.5 h-1.5 rounded-full bg-caution dark:bg-dark-caution" aria-hidden="true"></span>
+              <span id="detail-status-text" data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Delivered · Pending Ack</span>
+            </span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface dark:text-dark-on-surface">
+            Urban Arterial Road Detection
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
+            Captured 2026-12-17 at 09:42:18 IST · Camera ANPR-CAM-04 (Gomti Nagar Corridor, Lucknow)
+          </p>
+        </div>
+
+        <!-- Key Actions Row -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="btn-acknowledge" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="markAcknowledged()" class="inline-flex items-center justify-center gap-gutter-sm bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary px-4 py-2.5 rounded border border-primary dark:border-dark-primary hover:bg-on-primary-container dark:hover:bg-dark-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Mark Family Acknowledged</span>
+          </button>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="sendFollowUpSms()" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-card dark:bg-dark-surface-card text-on-surface dark:text-dark-on-surface px-4 py-2.5 rounded border border-outline dark:border-dark-outline hover:bg-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sms</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Send Follow-Up Care SMS</span>
+          </button>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="toggleContactPanel()" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-card dark:bg-dark-surface-card text-on-surface dark:text-dark-on-surface px-4 py-2.5 rounded border border-outline dark:border-dark-outline hover:bg-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Update Opt-In Contact</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Feedback Banner -->
+      <div id="action-feedback" hidden class="bg-safe-container dark:bg-dark-safe-container border border-safe/30 dark:border-dark-safe/40 rounded px-4 py-3 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-safe dark:text-dark-safe text-[18px]" aria-hidden="true">verified</span>
+          <span id="action-feedback-text" data-design-text-token="body-md" class="font-body text-body-md text-on-safe-container dark:text-dark-on-safe-container">Action recorded.</span>
+        </div>
+        <button type="button" onclick="this.parentElement.hidden=true" class="font-label text-label-sm text-on-safe-container dark:text-dark-on-safe-container hover:underline cursor-pointer">Dismiss</button>
+      </div>
+
+      <!-- Inline Update Contact Drawer (Hidden by default) -->
+      <div id="contact-panel" hidden class="bg-surface dark:bg-dark-surface border border-outline dark:border-dark-outline rounded p-gutter-md flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <label class="flex-1 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Trusted Family Contact (VAHAN OTP Verified)</span>
+          <input id="new-contact-input" type="tel" value="+91 98390 14821" class="w-full rounded border border-outline dark:border-dark-outline bg-surface-card dark:bg-dark-surface-card px-3 py-2 font-mono text-mono-md text-on-surface dark:text-dark-on-surface">
+        </label>
+        <button type="button" onclick="saveNewContact()" class="bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary px-4 py-2 rounded font-label text-label-lg cursor-pointer">
+          Save Verified Contact
+        </button>
+      </div>
+    </section>
+
+    <!-- Two-Column Detail Grid (12-column layout) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Column (7 cols): ANPR Telemetry & 4-Stage Audit Timeline -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+        <!-- ANPR Camera Telemetry & Zone Context -->
+        <article class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface dark:text-dark-on-surface">ANPR Camera Telemetry &amp; Zone Context</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant">ITMS-UP-LKO-04</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md bg-surface dark:bg-dark-surface border border-outline-variant dark:border-dark-outline-variant rounded p-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant uppercase">Zone Limit</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface dark:text-dark-on-surface tabular-nums">60 km/h</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant uppercase">Classification</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-alert-container dark:text-dark-alert font-medium">Threshold Exceeded</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant uppercase">Vehicle Class</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface dark:text-dark-on-surface">LMV · Private Sedan</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant uppercase">Hardware Cost</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-safe dark:text-dark-safe tabular-nums">₹0 (Existing)</span>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">
+            Per FAS privacy protocol, exact km/h telemetry is withheld from the family SMS notification and purged from active logs after 30 days.
+          </p>
+        </article>
+
+        <!-- 4-Stage Audit & Dispatch Timeline -->
+        <article class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface dark:text-dark-on-surface">Audit &amp; Dispatch Timeline</h2>
+
+          <div class="flex flex-col divide-y divide-outline-variant dark:divide-dark-outline-variant">
+            <div class="py-3 flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-safe dark:text-dark-safe text-[18px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface dark:text-dark-on-surface">1. ANPR Camera Frame Captured (ANPR-CAM-04)</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">09:42:18.104</span>
+            </div>
+
+            <div class="py-3 flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-safe dark:text-dark-safe text-[18px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface dark:text-dark-on-surface">2. VAHAN Registry Lookup Completed</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">09:42:18.412</span>
+            </div>
+
+            <div class="py-3 flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-safe dark:text-dark-safe text-[18px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface dark:text-dark-on-surface">3. Opt-In Family Consent Verified (VHN-OPT-88412)</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">09:42:18.690</span>
+            </div>
+
+            <div class="py-3 flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-safe dark:text-dark-safe text-[18px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface dark:text-dark-on-surface">4. Compassionate SMS Dispatched to Trusted Contact</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">09:42:19.018</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Right Column (5 cols): Dispatched SMS & Monthly Concession Ledger -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+        <!-- Dispatched Family SMS & Consent Record -->
+        <article class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface dark:text-dark-on-surface">Dispatched Family SMS</h2>
+            <span id="detail-masked-contact" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">+91 ••••• 4821</span>
+          </div>
+
+          <div class="bg-surface dark:bg-dark-surface border border-outline dark:border-dark-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between border-b border-outline-variant dark:border-dark-outline-variant pb-2">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">IN-FAS-SAFETY</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted dark:text-dark-on-surface-variant">09:42 IST</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface dark:text-dark-on-surface text-pretty">
+              This is a road safety alert. Your family member exceeded the speed limit today at 09:42 / Urban Arterial Road. Overspeeding puts their life and others at risk. Your care can help them drive safer. For safety resources: fas.gov.in/care
+            </p>
+          </div>
+        </article>
+
+        <!-- Monthly Concession Ledger -->
+        <article class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface dark:text-dark-on-surface">Monthly Concession Ledger</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant">DEC 2026 CYCLE</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="border border-safe/30 dark:border-dark-safe/40 bg-safe-container/40 dark:bg-dark-safe-container/40 rounded p-3 flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface dark:text-dark-on-surface">1st Monthly Alert</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-safe-container dark:text-dark-on-safe-container">Active · ₹0 Fine</span>
+            </div>
+            <div class="border border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface rounded p-3 flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">2nd Monthly Alert</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Available · 50% Concession</span>
+            </div>
+            <div class="border border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface rounded p-3 flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">3rd+ Violation</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Standard e-Challan</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- INSTITUTIONAL FOOTER (Shell Parity) -->
+  <footer class="bg-surface-card dark:bg-dark-surface-card border-t border-outline-variant dark:border-dark-outline-variant py-gutter-xl mt-8">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface dark:text-dark-on-surface">
+          &#34;Fines punish. Families persuade.&#34;
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">
+          Interactive policy and behavioral road-safety prototype for Indian urban mobility corridors.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="../fas-platform/FamilyAlertSystem.html#simulator" class="font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface">
+          <span data-design-text-token="label-lg">Live Simulator</span>
+        </a>
+        <a href="../fas-platform/FamilyAlertSystem.html#dashboard" class="font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface">
+          <span data-design-text-token="label-lg">Tracking Policy</span>
+        </a>
+        <a href="../fas-platform/FamilyAlertSystem.html#privacy" class="font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface">
+          <span data-design-text-token="label-lg">Privacy Standards</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const lightBtn = document.getElementById('theme-btn-light');
+      const darkBtn = document.getElementById('theme-btn-dark');
+      const activeCls = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-label text-label-sm bg-surface-card dark:bg-dark-surface-card text-on-surface dark:text-dark-on-surface shadow-sm transition-colors duration-state-change cursor-pointer';
+      const inactiveCls = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer';
+      if (lightBtn && darkBtn) {
+        lightBtn.className = isDark ? inactiveCls : activeCls;
+        darkBtn.className = isDark ? activeCls : inactiveCls;
+        lightBtn.setAttribute('aria-pressed', String(!isDark));
+        darkBtn.setAttribute('aria-pressed', String(isDark));
+      }
+      try { localStorage.setItem('fas-theme', mode); } catch (e) {}
+    }
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('fas-theme');
+        if (saved === 'light' || saved === 'dark') setTheme(saved);
+      } catch (e) {}
+    })();
+
+    function showFeedback(msg) {
+      const box = document.getElementById('action-feedback');
+      document.getElementById('action-feedback-text').textContent = msg;
+      box.hidden = false;
+    }
+
+    function markAcknowledged() {
+      document.getElementById('detail-status-text').textContent = 'Acknowledged by Family';
+      document.getElementById('detail-status-dot').className = 'w-1.5 h-1.5 rounded-full bg-safe dark:bg-dark-safe';
+      showFeedback('Detection FAS-2026-094218 marked as Acknowledged by trusted family contact.');
+    }
+
+    function sendFollowUpSms() {
+      showFeedback('Gentle follow-up safety care SMS queued for +91 ••••• 4821.');
+    }
+
+    function toggleContactPanel() {
+      const panel = document.getElementById('contact-panel');
+      panel.hidden = !panel.hidden;
+    }
+
+    function saveNewContact() {
+      const val = document.getElementById('new-contact-input').value.trim();
+      const masked = val.length >= 4 ? '+91 ••••• ' + val.slice(-4) : '+91 ••••• 4821';
+      document.getElementById('detail-masked-contact').textContent = masked;
+      document.getElementById('contact-panel').hidden = true;
+      showFeedback('Trusted opt-in family contact updated to ' + masked + ' via VAHAN verification.');
+    }
+  </script>
+
+
+</body></html>

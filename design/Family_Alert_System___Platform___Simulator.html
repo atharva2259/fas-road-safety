@@ -1,0 +1,956 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Alert System (FAS) — Behavioral Road Safety Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3c3d1f0f65471a9b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#00164E',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'surface-dark': '#0F172A',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'safe': '#059669',
+        'on-safe': '#002114',
+        'safe-container': '#ECFDF5',
+        'on-safe-container': '#003825',
+        'caution': '#D97706',
+        'on-caution': '#2F1500',
+        'caution-container': '#FFEDE3',
+        'on-caution-container': '#4D2600',
+        'alert': '#DC2626',
+        'on-alert': '#FFFFFF',
+        'alert-container': '#FFEDEA',
+        'on-alert-container': '#690005',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0B1120',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-surface': '#0B1120',
+        'dark-surface-card': '#111827',
+        'dark-surface-subtle': '#1E293B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-on-surface-muted': '#64748B',
+        'dark-outline': '#334155',
+        'dark-outline-variant': '#1E293B',
+        'dark-safe': '#34D399',
+        'dark-on-safe': '#022C22',
+        'dark-safe-container': '#064E3B',
+        'dark-on-safe-container': '#A7F3D0',
+        'dark-caution': '#FBBF24',
+        'dark-on-caution': '#451A03',
+        'dark-caution-container': '#78350F',
+        'dark-on-caution-container': '#FDE68A',
+        'dark-alert': '#F87171',
+        'dark-on-alert': '#450A0A',
+        'dark-alert-container': '#7F1D1D',
+        'dark-on-alert-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+    input[type="range"] {
+      accent-color: #1E3A8A;
+    }
+    .dark input[type="range"] {
+      accent-color: #60A5FA;
+    }
+  </style>
+</head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- 1. TOP NAVIGATION BAR (64px height, sticky, 1px bottom border) -->
+  <header class="sticky top-0 z-30 h-16 bg-surface-card dark:bg-dark-surface-card border-b border-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto h-full px-gutter-md md:px-page-margin flex items-center justify-between gap-gutter-lg">
+      <!-- Left: Minimal Geometric Emblem + FAS Wordmark -->
+      <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary dark:focus-visible:outline-dark-primary rounded-sm">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+          <rect x="1" y="1" width="26" height="26" rx="6" fill="#1E3A8A"></rect>
+          <path d="M8 14.5C8 11.4624 10.4624 9 13.5 9H14.5C17.5376 9 20 11.4624 20 14.5V19H8V14.5Z" stroke="#FFFFFF" stroke-width="1.5"></path>
+          <circle cx="14" cy="14" r="2" fill="#FFFFFF"></circle>
+        </svg>
+        <div class="flex items-baseline gap-2">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-dark-on-surface tracking-tight">FAS</span>
+          <span data-design-text-token="body-sm" class="hidden sm:inline font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Family Alert System</span>
+        </div>
+      </a>
+
+      <!-- Center: 4 Clean Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#simulator" class="font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Live Simulator</span>
+        </a>
+        <a href="#dashboard" class="font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Tracking Dashboard</span>
+        </a>
+        <a href="#architecture" class="font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">How It Works</span>
+        </a>
+        <a href="#privacy" class="font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Privacy &amp; Policy</span>
+        </a>
+      </nav>
+
+      <!-- Right: Status Pill + Theme Toggle + Primary Button -->
+      <div class="flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden 2xl:inline-flex items-center gap-1.5 bg-surface-subtle dark:bg-dark-surface-subtle text-on-surface-variant dark:text-dark-on-surface-variant border border-outline-variant dark:border-dark-outline-variant px-3 py-1 rounded-full shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-safe dark:bg-dark-safe" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Zero-Hardware Integration</span>
+        </span>
+
+        <div role="group" aria-label="Color theme" class="inline-flex items-center p-0.5 rounded bg-surface-subtle dark:bg-dark-surface-subtle border border-outline-variant dark:border-dark-outline-variant shrink-0">
+          <button id="theme-btn-light" type="button" onclick="setTheme(&#39;light&#39;)" aria-pressed="false" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">light_mode</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline">Light</span>
+          </button>
+          <button id="theme-btn-dark" type="button" onclick="setTheme(&#39;dark&#39;)" aria-pressed="true" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-label text-label-sm bg-surface-card dark:bg-dark-surface-card text-on-surface dark:text-dark-on-surface shadow-sm transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">dark_mode</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline">Dark</span>
+          </button>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="jumpAndRunSimulation()" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary px-4 py-2 rounded border border-primary dark:border-dark-primary hover:bg-on-primary-container dark:hover:bg-dark-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Run Simulation</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 2. HERO SECTION (Asymmetric 12-Column Split) -->
+    <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-12 pb-16 border-b border-outline-variant dark:border-dark-outline-variant">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Column (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary dark:text-dark-primary uppercase tracking-widest">
+              BEHAVIOURAL ROAD SAFETY INTERVENTION
+            </span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface dark:text-dark-on-surface text-balance">
+              When speed becomes a family concern, safety becomes a habit.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+              Integrating with existing speed cameras to replace impersonal fines with real-time, compassionate family accountability.
+            </p>
+          </div>
+
+          <!-- CTA Row -->
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#simulator" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary px-5 py-3 rounded border border-primary dark:border-dark-primary hover:bg-on-primary-container dark:hover:bg-dark-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Launch Interactive Simulator</span>
+            </a>
+            <a href="#dashboard" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-card dark:bg-dark-surface-card text-on-surface dark:text-dark-on-surface px-5 py-3 rounded border border-outline dark:border-dark-outline hover:bg-surface-subtle dark:hover:bg-dark-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">View Tracking Policy</span>
+            </a>
+          </div>
+
+          <!-- Bottom Metric Strip (3 clean vertical-divider columns) -->
+          <div class="pt-gutter-lg mt-gutter-sm border-t border-outline-variant dark:border-dark-outline-variant grid grid-cols-3 divide-x divide-outline-variant dark:divide-dark-outline-variant">
+            <div class="pr-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface dark:text-dark-on-surface tabular-nums">150K+</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Annual Road Fatalities</span>
+            </div>
+            <div class="px-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary dark:text-dark-primary tabular-nums">60%</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Expected Speed Reduction</span>
+            </div>
+            <div class="pl-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-safe dark:text-dark-safe tabular-nums">₹0</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">New Hardware Cost</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (5 cols): Structured UI Showcase Card -->
+        <div class="lg:col-span-5">
+          <article class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col">
+            <!-- Top: Stylized Indian Urban Arterial Speed-Camera Detection Frame -->
+            <div class="border border-outline-variant dark:border-dark-outline-variant rounded bg-surface dark:bg-dark-surface p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary dark:text-dark-primary text-[18px]" aria-hidden="true">videocam</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface dark:text-dark-on-surface">ANPR-CAM-04 · LUCKNOW ARTERIAL</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-caution-container dark:bg-dark-caution-container text-on-caution-container dark:text-dark-on-caution-container px-2 py-0.5 rounded-sm uppercase">Captured</span>
+              </div>
+
+              <!-- Stylized Camera Reticle & Indian Plate -->
+              <div class="relative bg-surface-subtle dark:bg-dark-surface-subtle border border-outline dark:border-dark-outline rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant uppercase">Detected Vehicle ID</span>
+                  <div class="inline-flex items-center gap-2 bg-surface-card dark:bg-dark-surface-card border border-outline dark:border-dark-outline px-3 py-1.5 rounded-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary dark:text-dark-primary">IND</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface dark:text-dark-on-surface tabular-nums">UP 32 AB 1234</span>
+                  </div>
+                </div>
+                <div class="text-right flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant uppercase">Zone Limit</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface dark:text-dark-on-surface tabular-nums">60 km/h</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtle Hairline Connector -->
+            <div class="flex flex-col items-center py-gutter-sm">
+              <div class="w-px h-4 bg-outline dark:bg-dark-outline"></div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary dark:text-dark-on-primary-container bg-primary-container dark:bg-dark-primary-container px-2.5 py-0.5 rounded-full border border-primary/20 dark:border-dark-primary/30">
+                VAHAN Consent Verified · 0.8s
+              </span>
+              <div class="w-px h-4 bg-outline dark:bg-dark-outline"></div>
+            </div>
+
+            <!-- Bottom: Realistic Minimal SMS Preview Card -->
+            <div class="border border-outline-variant dark:border-dark-outline-variant rounded bg-surface-card dark:bg-dark-surface p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary dark:text-dark-primary text-[18px]" aria-hidden="true">sms</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Family Care SMS</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">To: +91 ••••• 4821</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant bg-surface dark:bg-dark-surface-card p-3 rounded border border-outline-variant dark:border-dark-outline-variant text-pretty">
+                &#34;This is a road safety alert. Your family member exceeded the speed limit today at Gomti Nagar Arterial. Overspeeding puts their life and others at risk. Your care can help them drive safer.&#34;
+              </p>
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-safe-container dark:text-dark-on-safe-container bg-safe-container dark:bg-dark-safe-container px-2 py-0.5 rounded-sm">1st Monthly Alert · ₹0 Fine</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted dark:text-dark-on-surface-variant">Non-Shaming Protocol</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE SIMULATION WORKBENCH -->
+    <section id="simulator" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-16 border-b border-outline-variant dark:border-dark-outline-variant">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface dark:text-dark-on-surface">
+            Live Speed Detection &amp; Alert Simulator Workbench
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
+            Configure vehicle registration, road zone threshold, monthly alert tier, and live speed to simulate ANPR-to-SMS dispatch.
+          </p>
+        </div>
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 bg-surface-card dark:bg-dark-surface-card text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant px-3 py-1.5 rounded-full self-start md:self-auto">
+          <span class="w-2 h-2 rounded-full bg-safe dark:bg-dark-safe" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Workbench Telemetry Active</span>
+        </span>
+      </div>
+
+      <!-- Full-Width App Container with Subtle Border -->
+      <div class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md shadow-sm overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-outline-variant dark:divide-dark-outline-variant">
+
+          <!-- Left Pane: Simulation Controls (5 cols) -->
+          <div class="lg:col-span-5 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <!-- Vehicle Registration Preset + Custom Input -->
+            <div class="flex flex-col gap-gutter-sm">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Vehicle Registration (VAHAN ID)</span>
+                <select id="vehicle-select" onchange="onVehiclePresetChange()" class="w-full rounded border border-outline dark:border-dark-outline bg-surface-card dark:bg-dark-surface px-3 py-2.5 font-mono text-mono-md text-on-surface dark:text-dark-on-surface focus:border-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-primary dark:focus:ring-dark-primary">
+                  <option value="UP 32 AB 1234" data-contact="+91 ••••• 4821">UP 32 AB 1234 — Private Sedan</option>
+                  <option value="MH 01 DE 8842" data-contact="+91 ••••• 7309">MH 01 DE 8842 — Compact SUV</option>
+                  <option value="DL 04 CA 5910" data-contact="+91 ••••• 2194">DL 04 CA 5910 — Hatchback</option>
+                  <option value="KA 05 MN 3021" data-contact="+91 ••••• 6512">KA 05 MN 3021 — Two-Wheeler</option>
+                </select>
+              </label>
+              <div class="flex items-center gap-gutter-sm">
+                <input id="custom-plate-input" type="text" value="UP 32 AB 1234" oninput="updateSimulatorPreview()" placeholder="Or type custom plate (e.g. GJ 01 XY 9001)" aria-label="Custom vehicle registration plate" class="w-full rounded border border-outline-variant dark:border-dark-outline bg-surface dark:bg-dark-surface px-3 py-2 font-mono text-mono-sm text-on-surface dark:text-dark-on-surface placeholder:text-on-surface-muted focus:border-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-primary dark:focus:ring-dark-primary">
+              </div>
+            </div>
+
+            <!-- Deployment Zone Selector (4 clean radio cards) -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Deployment Zone</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-sm" role="radiogroup" aria-label="Deployment Zone">
+                <label class="zone-option flex items-center justify-between gap-gutter-md p-3 rounded border border-primary dark:border-dark-primary bg-primary-container/40 dark:bg-dark-primary-container/40 cursor-pointer transition-colors duration-state-change">
+                  <div class="flex items-center gap-gutter-sm">
+                    <input type="radio" name="zone" value="Urban Arterial Road" data-limit="60" checked onchange="onZoneChange(this)" class="text-primary dark:text-dark-primary focus:ring-primary dark:focus:ring-dark-primary">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface dark:text-dark-on-surface">Urban Arterial Road</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">60 km/h</span>
+                </label>
+
+                <label class="zone-option flex items-center justify-between gap-gutter-md p-3 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface hover:bg-surface dark:hover:bg-dark-surface-subtle cursor-pointer transition-colors duration-state-change">
+                  <div class="flex items-center gap-gutter-sm">
+                    <input type="radio" name="zone" value="School &amp; Hospital Zone" data-limit="30" onchange="onZoneChange(this)" class="text-primary dark:text-dark-primary focus:ring-primary dark:focus:ring-dark-primary">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface dark:text-dark-on-surface">School &amp; Hospital Zone</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">30 km/h</span>
+                </label>
+
+                <label class="zone-option flex items-center justify-between gap-gutter-md p-3 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface hover:bg-surface dark:hover:bg-dark-surface-subtle cursor-pointer transition-colors duration-state-change">
+                  <div class="flex items-center gap-gutter-sm">
+                    <input type="radio" name="zone" value="City Entry/Exit" data-limit="50" onchange="onZoneChange(this)" class="text-primary dark:text-dark-primary focus:ring-primary dark:focus:ring-dark-primary">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface dark:text-dark-on-surface">City Entry/Exit</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">50 km/h</span>
+                </label>
+
+                <label class="zone-option flex items-center justify-between gap-gutter-md p-3 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface hover:bg-surface dark:hover:bg-dark-surface-subtle cursor-pointer transition-colors duration-state-change">
+                  <div class="flex items-center gap-gutter-sm">
+                    <input type="radio" name="zone" value="Accident-Prone Stretch" data-limit="40" onchange="onZoneChange(this)" class="text-primary dark:text-dark-primary focus:ring-primary dark:focus:ring-dark-primary">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface dark:text-dark-on-surface">Accident-Prone Stretch</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">40 km/h</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Monthly Alert Tier Selector -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Simulated Monthly Occurrence</span>
+              <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Monthly Alert Occurrence">
+                <button type="button" onclick="selectTier(1, this)" class="tier-btn py-2 px-2 rounded border border-primary dark:border-dark-primary bg-primary-container/50 dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm cursor-pointer">1st · ₹0</button>
+                <button type="button" onclick="selectTier(2, this)" class="tier-btn py-2 px-2 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface text-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm cursor-pointer">2nd · 50% Off</button>
+                <button type="button" onclick="selectTier(3, this)" class="tier-btn py-2 px-2 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface text-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm cursor-pointer">3rd+ · Challan</button>
+              </div>
+            </div>
+
+            <!-- Interactive Speed Control Slider -->
+            <div class="bg-surface dark:bg-dark-surface border border-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Detected Vehicle Speed</span>
+                <span id="speed-status-badge" role="status" class="inline-flex items-center gap-1.5 bg-alert-container dark:bg-dark-alert-container text-on-alert-container dark:text-dark-on-alert-container border border-alert/20 px-2.5 py-0.5 rounded-sm">
+                  <span id="speed-status-dot" class="w-1.5 h-1.5 rounded-full bg-alert dark:bg-dark-alert" aria-hidden="true"></span>
+                  <span id="speed-status-text" data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Threshold Exceeded</span>
+                </span>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-md py-gutter-xs">
+                <div class="flex items-baseline gap-1.5">
+                  <span id="speed-readout" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface dark:text-dark-on-surface tabular-nums">78</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant">km/h</span>
+                </div>
+                <span id="limit-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Zone Limit: 60 km/h</span>
+              </div>
+
+              <input id="speed-slider" type="range" min="0" max="120" value="78" oninput="onSpeedChange(this.value)" aria-label="Vehicle speed in kilometers per hour" class="w-full cursor-pointer">
+              <div class="flex justify-between font-mono text-mono-sm text-on-surface-muted dark:text-dark-on-surface-variant tabular-nums">
+                <span>0 km/h</span>
+                <span>60 km/h</span>
+                <span>120 km/h</span>
+              </div>
+            </div>
+
+            <!-- Primary Action Button -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="triggerSimulation()" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary px-5 py-3 rounded border border-primary dark:border-dark-primary hover:bg-on-primary-container dark:hover:bg-dark-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Trigger Speed Camera Detection</span>
+            </button>
+          </div>
+
+          <!-- Right Pane: Real-Time System Output (7 cols) -->
+          <div class="lg:col-span-7 p-gutter-lg md:p-gutter-xl bg-surface dark:bg-dark-surface flex flex-col gap-gutter-lg">
+
+            <!-- Top Card: Automated Dispatch Pipeline -->
+            <article class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-dark-on-surface">Automated Dispatch Pipeline</h3>
+                <span id="pipeline-summary" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary dark:text-dark-primary tabular-nums">Ready · 4-Stage Verification</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-sm">
+                <!-- Step 1 -->
+                <div id="step-1" class="pipeline-step border border-safe/30 dark:border-dark-safe/40 bg-safe-container/50 dark:bg-dark-safe-container/40 rounded p-3 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-safe-container dark:text-dark-on-safe-container">01</span>
+                    <span class="material-symbols-outlined text-safe dark:text-dark-safe text-[18px]" aria-hidden="true">check_circle</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Camera Captured</span>
+                  <span id="step-1-time" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">09:42:18.104</span>
+                </div>
+
+                <!-- Step 2 -->
+                <div id="step-2" class="pipeline-step border border-safe/30 dark:border-dark-safe/40 bg-safe-container/50 dark:bg-dark-safe-container/40 rounded p-3 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-safe-container dark:text-dark-on-safe-container">02</span>
+                    <span class="material-symbols-outlined text-safe dark:text-dark-safe text-[18px]" aria-hidden="true">check_circle</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">VAHAN DB Lookup</span>
+                  <span id="step-2-time" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">09:42:18.412</span>
+                </div>
+
+                <!-- Step 3 -->
+                <div id="step-3" class="pipeline-step border border-safe/30 dark:border-dark-safe/40 bg-safe-container/50 dark:bg-dark-safe-container/40 rounded p-3 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-safe-container dark:text-dark-on-safe-container">03</span>
+                    <span class="material-symbols-outlined text-safe dark:text-dark-safe text-[18px]" aria-hidden="true">check_circle</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Opt-In Consent Verified</span>
+                  <span id="step-3-time" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">09:42:18.690</span>
+                </div>
+
+                <!-- Step 4 -->
+                <div id="step-4" class="pipeline-step border border-safe/30 dark:border-dark-safe/40 bg-safe-container/50 dark:bg-dark-safe-container/40 rounded p-3 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-safe-container dark:text-dark-on-safe-container">04</span>
+                    <span class="material-symbols-outlined text-safe dark:text-dark-safe text-[18px]" aria-hidden="true">check_circle</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Gentle SMS Sent</span>
+                  <span id="step-4-time" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">09:42:19.018</span>
+                </div>
+              </div>
+
+              <!-- Live Telemetry Log Strip -->
+              <div class="bg-surface dark:bg-dark-surface border border-outline-variant dark:border-dark-outline-variant rounded px-3 py-2 flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span id="telemetry-log" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                  [ANPR-CAM-04] Plate=UP32AB1234 · VAHAN=284ms · SMS-GW=202 Accepted
+                </span>
+                <span id="tier-preview-pill" data-design-text-token="label-sm" class="font-label text-label-sm bg-safe-container dark:bg-dark-safe-container text-on-safe-container dark:text-dark-on-safe-container px-2 py-0.5 rounded-sm">1st Alert · ₹0 Fine</span>
+              </div>
+            </article>
+
+            <!-- Bottom Card: Family Member SMS Preview -->
+            <article class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-dark-on-surface">Family Member SMS Preview</h3>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-subtle dark:bg-dark-surface-subtle text-on-surface-variant dark:text-dark-on-surface-variant border border-outline-variant dark:border-dark-outline-variant px-2 py-0.5 rounded-sm">No exact speed disclosed</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-subtle dark:bg-dark-surface-subtle text-on-surface-variant dark:text-dark-on-surface-variant border border-outline-variant dark:border-dark-outline-variant px-2 py-0.5 rounded-sm">No shaming language</span>
+                </div>
+              </div>
+
+              <!-- Sleek Minimal Smartphone Notification Frame -->
+              <div class="bg-surface dark:bg-dark-surface border border-outline dark:border-dark-outline rounded-md p-gutter-md max-w-xl">
+                <div class="flex items-center justify-between pb-gutter-sm mb-gutter-sm border-b border-outline-variant dark:border-dark-outline-variant">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-primary dark:text-dark-primary text-[18px]" aria-hidden="true">mark_chat_read</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">IN-FAS-SAFETY</span>
+                  </div>
+                  <span id="sms-timestamp" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted dark:text-dark-on-surface-variant tabular-nums">Today, 09:42</span>
+                </div>
+                <p id="sms-body-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface dark:text-dark-on-surface text-pretty">
+                  This is a road safety alert. Your family member exceeded the speed limit today at 09:42 / Urban Arterial Road. Overspeeding puts their life and others at risk. Your care can help them drive safer. For safety resources: fas.gov.in/care
+                </p>
+                <div id="sms-meta-footer" class="mt-gutter-sm pt-gutter-sm border-t border-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                  <span id="sms-vehicle-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Vehicle: UP 32 AB 1234</span>
+                  <span id="sms-recipient-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Recipient: +91 ••••• 4821</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VIOLATION TRACKING & MONTHLY CONCESSION DASHBOARD -->
+    <section id="dashboard" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-16 border-b border-outline-variant dark:border-dark-outline-variant">
+      <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface dark:text-dark-on-surface">
+          Driver Tracking &amp; 2-Violation Monthly Concession Policy
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+          A progressive behavioral framework that prioritizes family-led correction on the first two monthly detections before standard enforcement applies. Select any row to open its detailed audit view.
+        </p>
+      </div>
+
+      <!-- Top Row: 3 Clean KPI Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch mb-gutter-xl">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant uppercase">Tier 01</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-safe-container dark:bg-dark-safe-container text-on-safe-container dark:text-dark-on-safe-container px-2.5 py-0.5 rounded-sm">₹0 Fine</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface dark:text-dark-on-surface">1st Monthly Alert</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Non-Penal (Family Awareness Only, ₹0 Fine). Gentle SMS dispatched to pre-consented contact.</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant uppercase">Tier 02</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-caution-container dark:bg-dark-caution-container text-on-caution-container dark:text-dark-on-caution-container px-2.5 py-0.5 rounded-sm">50% Concession</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface dark:text-dark-on-surface">2nd Monthly Alert</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">50% Concession Fine + Family Alert. Reinforces behavioral habit before full penalties.</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant uppercase">Tier 03+</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-alert-container dark:bg-dark-alert-container text-on-alert-container dark:text-dark-on-alert-container px-2.5 py-0.5 rounded-sm">Standard Challan</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface dark:text-dark-on-surface">3rd+ Violation</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Standard Enforcement Escalation. Full statutory e-Challan issued via VAHAN portal.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Filter Pills & Main Data Table -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter by Policy Tier">
+          <button type="button" onclick="filterTable(&#39;all&#39;, this)" class="filter-pill px-3 py-1.5 rounded-full border border-primary dark:border-dark-primary bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary font-label text-label-sm cursor-pointer">
+            <span data-design-text-token="label-sm">All Detections</span>
+          </button>
+          <button type="button" onclick="filterTable(&#39;Non-Penal&#39;, this)" class="filter-pill px-3 py-1.5 rounded-full border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface-card text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface-subtle dark:hover:bg-dark-surface-subtle font-label text-label-sm cursor-pointer">
+            <span data-design-text-token="label-sm">Non-Penal</span>
+          </button>
+          <button type="button" onclick="filterTable(&#39;50% Concession&#39;, this)" class="filter-pill px-3 py-1.5 rounded-full border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface-card text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface-subtle dark:hover:bg-dark-surface-subtle font-label text-label-sm cursor-pointer">
+            <span data-design-text-token="label-sm">50% Concession</span>
+          </button>
+          <button type="button" onclick="filterTable(&#39;Acknowledged&#39;, this)" class="filter-pill px-3 py-1.5 rounded-full border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface-card text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface-subtle dark:hover:bg-dark-surface-subtle font-label text-label-sm cursor-pointer">
+            <span data-design-text-token="label-sm">Acknowledged</span>
+          </button>
+        </div>
+        <span id="table-row-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Showing 5 records</span>
+      </div>
+
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-subtle dark:bg-dark-surface-subtle border-b border-outline-variant dark:border-dark-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3 text-label-sm font-label text-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
+                  <span data-design-text-token="label-sm">Timestamp</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-label-sm font-label text-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
+                  <span data-design-text-token="label-sm">Vehicle Plate</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-label-sm font-label text-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
+                  <span data-design-text-token="label-sm">Deployment Zone</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-label-sm font-label text-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
+                  <span data-design-text-token="label-sm">Registered Contact</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-label-sm font-label text-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
+                  <span data-design-text-token="label-sm">Policy Tier</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-label-sm font-label text-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
+                  <span data-design-text-token="label-sm">Alert Status</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-label-sm font-label text-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider text-right">
+                  <span data-design-text-token="label-sm">Detail</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="tracking-table-body" class="divide-y divide-outline-variant dark:divide-dark-outline-variant">
+              <tr data-tier="Non-Penal" data-status="Delivered" class="hover:bg-surface dark:hover:bg-dark-surface transition-colors duration-state-change">
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-17 09:42:18</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface dark:text-dark-on-surface font-medium tabular-nums">UP 32 AB 1234</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface dark:text-dark-on-surface">Urban Arterial Road</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">+91 ••••• 4821</td>
+                <td class="px-4 py-3.5">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-safe-container dark:bg-dark-safe-container text-on-safe-container dark:text-dark-on-safe-container font-label text-label-sm">Non-Penal (₹0)</span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Delivered</td>
+                <td class="px-4 py-3.5 text-right">
+                  <a href="../fas-alert-detail/AlertDetail.html" class="font-label text-label-sm text-primary dark:text-dark-primary hover:underline">Inspect</a>
+                </td>
+              </tr>
+              <tr data-tier="50% Concession" data-status="Acknowledged" class="hover:bg-surface dark:hover:bg-dark-surface transition-colors duration-state-change">
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-17 09:18:04</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface dark:text-dark-on-surface font-medium tabular-nums">MH 01 DE 8842</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface dark:text-dark-on-surface">School &amp; Hospital Zone</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">+91 ••••• 7309</td>
+                <td class="px-4 py-3.5">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-caution-container dark:bg-dark-caution-container text-on-caution-container dark:text-dark-on-caution-container font-label text-label-sm">50% Concession</span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-safe-container dark:text-dark-on-safe-container font-medium">Acknowledged</td>
+                <td class="px-4 py-3.5 text-right">
+                  <a href="../fas-alert-detail/AlertDetail.html" class="font-label text-label-sm text-primary dark:text-dark-primary hover:underline">Inspect</a>
+                </td>
+              </tr>
+              <tr data-tier="Non-Penal" data-status="Acknowledged" class="hover:bg-surface dark:hover:bg-dark-surface transition-colors duration-state-change">
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-17 08:51:49</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface dark:text-dark-on-surface font-medium tabular-nums">DL 04 CA 5910</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface dark:text-dark-on-surface">City Entry/Exit</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">+91 ••••• 2194</td>
+                <td class="px-4 py-3.5">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-safe-container dark:bg-dark-safe-container text-on-safe-container dark:text-dark-on-safe-container font-label text-label-sm">Non-Penal (₹0)</span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-safe-container dark:text-dark-on-safe-container font-medium">Acknowledged</td>
+                <td class="px-4 py-3.5 text-right">
+                  <a href="../fas-alert-detail/AlertDetail.html" class="font-label text-label-sm text-primary dark:text-dark-primary hover:underline">Inspect</a>
+                </td>
+              </tr>
+              <tr data-tier="50% Concession" data-status="Delivered" class="hover:bg-surface dark:hover:bg-dark-surface transition-colors duration-state-change">
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-17 08:27:11</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface dark:text-dark-on-surface font-medium tabular-nums">KA 05 MN 3021</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface dark:text-dark-on-surface">Accident-Prone Stretch</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">+91 ••••• 6512</td>
+                <td class="px-4 py-3.5">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-caution-container dark:bg-dark-caution-container text-on-caution-container dark:text-dark-on-caution-container font-label text-label-sm">50% Concession</span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Delivered</td>
+                <td class="px-4 py-3.5 text-right">
+                  <a href="../fas-alert-detail/AlertDetail.html" class="font-label text-label-sm text-primary dark:text-dark-primary hover:underline">Inspect</a>
+                </td>
+              </tr>
+              <tr data-tier="Standard Enforcement" data-status="Acknowledged" class="hover:bg-surface dark:hover:bg-dark-surface transition-colors duration-state-change">
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-17 07:54:36</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface dark:text-dark-on-surface font-medium tabular-nums">TN 09 BQ 4418</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface dark:text-dark-on-surface">Urban Arterial Road</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">+91 ••••• 9043</td>
+                <td class="px-4 py-3.5">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-alert-container dark:bg-dark-alert-container text-on-alert-container dark:text-dark-on-alert-container font-label text-label-sm">3rd+ Escalation</span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-safe-container dark:text-dark-on-safe-container font-medium">Acknowledged</td>
+                <td class="px-4 py-3.5 text-right">
+                  <a href="../fas-alert-detail/AlertDetail.html" class="font-label text-label-sm text-primary dark:text-dark-primary hover:underline">Inspect</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRIVACY, ETHICS & ZERO-HARDWARE ARCHITECTURE -->
+    <section id="privacy" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-16">
+      <div id="architecture" class="flex flex-col gap-gutter-xs mb-gutter-xl">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface dark:text-dark-on-surface">
+          Privacy, Ethics &amp; Zero-Hardware Architecture
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+          Designed around citizen consent, dignity, and immediate deployment over existing municipal traffic camera networks.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+        <article class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+          <span class="material-symbols-outlined text-primary dark:text-dark-primary text-[22px]" aria-hidden="true">verified_user</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-dark-on-surface text-balance">Opt-In Participation Only</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Vehicle owners explicitly enroll through VAHAN or DigiLocker with revocable digital consent.</p>
+        </article>
+
+        <article class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+          <span class="material-symbols-outlined text-primary dark:text-dark-primary text-[22px]" aria-hidden="true">person_check</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-dark-on-surface text-balance">Single Trusted Contact</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Alerts route strictly to one pre-designated family member—never employers or third parties.</p>
+        </article>
+
+        <article class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+          <span class="material-symbols-outlined text-primary dark:text-dark-primary text-[22px]" aria-hidden="true">volunteer_activism</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-dark-on-surface text-balance">Zero Public Shaming</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Messages omit exact speeds and punitive framing, focusing solely on mutual road care.</p>
+        </article>
+
+        <article class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+          <span class="material-symbols-outlined text-primary dark:text-dark-primary text-[22px]" aria-hidden="true">lock</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-dark-on-surface text-balance">Safety-Only Data Usage</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Detection metadata is masked at rest and purged automatically after the 30-day cycle.</p>
+        </article>
+
+        <article class="bg-surface-card dark:bg-dark-surface-card border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+          <span class="material-symbols-outlined text-primary dark:text-dark-primary text-[22px]" aria-hidden="true">hub</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-dark-on-surface text-balance">Existing Infrastructure Ready</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Connects via lightweight API webhook to installed ITMS and ANPR speed cameras.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. INSTITUTIONAL FOOTER -->
+  <footer class="bg-surface-card dark:bg-dark-surface-card border-t border-outline-variant dark:border-dark-outline-variant py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface dark:text-dark-on-surface">
+          &#34;Fines punish. Families persuade.&#34;
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">
+          Interactive policy and behavioral road-safety prototype for Indian urban mobility corridors.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="#simulator" class="font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface">
+          <span data-design-text-token="label-lg">Live Simulator</span>
+        </a>
+        <a href="#dashboard" class="font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface">
+          <span data-design-text-token="label-lg">Tracking Policy</span>
+        </a>
+        <a href="../fas-alert-detail/AlertDetail.html" class="font-label text-label-lg text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface">
+          <span data-design-text-token="label-lg">Sample Alert Detail</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentLimit = 60;
+    let currentZone = 'Urban Arterial Road';
+    let currentSpeed = 78;
+    let currentTier = 1;
+
+    function setTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const lightBtn = document.getElementById('theme-btn-light');
+      const darkBtn = document.getElementById('theme-btn-dark');
+      const activeCls = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-label text-label-sm bg-surface-card dark:bg-dark-surface-card text-on-surface dark:text-dark-on-surface shadow-sm transition-colors duration-state-change cursor-pointer';
+      const inactiveCls = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer';
+      if (lightBtn && darkBtn) {
+        lightBtn.className = isDark ? inactiveCls : activeCls;
+        darkBtn.className = isDark ? activeCls : inactiveCls;
+        lightBtn.setAttribute('aria-pressed', String(!isDark));
+        darkBtn.setAttribute('aria-pressed', String(isDark));
+      }
+      try { localStorage.setItem('fas-theme', mode); } catch (e) {}
+    }
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('fas-theme');
+        if (saved === 'light' || saved === 'dark') setTheme(saved);
+      } catch (e) {}
+    })();
+
+    function onVehiclePresetChange() {
+      const select = document.getElementById('vehicle-select');
+      document.getElementById('custom-plate-input').value = select.value;
+      updateSimulatorPreview();
+    }
+
+    function selectTier(tier, btn) {
+      currentTier = tier;
+      document.querySelectorAll('.tier-btn').forEach(b => {
+        b.className = 'tier-btn py-2 px-2 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface text-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm cursor-pointer';
+      });
+      btn.className = 'tier-btn py-2 px-2 rounded border border-primary dark:border-dark-primary bg-primary-container/50 dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm cursor-pointer';
+
+      const pill = document.getElementById('tier-preview-pill');
+      if (tier === 1) {
+        pill.textContent = '1st Alert · ₹0 Fine';
+        pill.className = 'font-label text-label-sm bg-safe-container dark:bg-dark-safe-container text-on-safe-container dark:text-dark-on-safe-container px-2 py-0.5 rounded-sm';
+      } else if (tier === 2) {
+        pill.textContent = '2nd Alert · 50% Concession';
+        pill.className = 'font-label text-label-sm bg-caution-container dark:bg-dark-caution-container text-on-caution-container dark:text-dark-on-caution-container px-2 py-0.5 rounded-sm';
+      } else {
+        pill.textContent = '3rd+ · Standard Challan';
+        pill.className = 'font-label text-label-sm bg-alert-container dark:bg-dark-alert-container text-on-alert-container dark:text-dark-on-alert-container px-2 py-0.5 rounded-sm';
+      }
+    }
+
+    function onZoneChange(radio) {
+      currentZone = radio.value;
+      currentLimit = parseInt(radio.dataset.limit, 10);
+
+      document.querySelectorAll('.zone-option').forEach(label => {
+        const input = label.querySelector('input');
+        if (input.checked) {
+          label.className = 'zone-option flex items-center justify-between gap-gutter-md p-3 rounded border border-primary dark:border-dark-primary bg-primary-container/40 dark:bg-dark-primary-container/40 cursor-pointer transition-colors duration-state-change';
+        } else {
+          label.className = 'zone-option flex items-center justify-between gap-gutter-md p-3 rounded border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface hover:bg-surface dark:hover:bg-dark-surface-subtle cursor-pointer transition-colors duration-state-change';
+        }
+      });
+
+      document.getElementById('limit-readout').textContent = 'Zone Limit: ' + currentLimit + ' km/h';
+      updateSpeedStatus();
+      updateSimulatorPreview();
+    }
+
+    function onSpeedChange(val) {
+      currentSpeed = parseInt(val, 10);
+      document.getElementById('speed-readout').textContent = currentSpeed;
+      updateSpeedStatus();
+    }
+
+    function updateSpeedStatus() {
+      const badge = document.getElementById('speed-status-badge');
+      const dot = document.getElementById('speed-status-dot');
+      const text = document.getElementById('speed-status-text');
+
+      if (currentSpeed <= currentLimit) {
+        badge.className = 'inline-flex items-center gap-1.5 bg-safe-container dark:bg-dark-safe-container text-on-safe-container dark:text-dark-on-safe-container border border-safe/20 px-2.5 py-0.5 rounded-sm';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-safe dark:bg-dark-safe';
+        text.textContent = 'Within Limit';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 bg-alert-container dark:bg-dark-alert-container text-on-alert-container dark:text-dark-on-alert-container border border-alert/20 px-2.5 py-0.5 rounded-sm';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-alert dark:bg-dark-alert';
+        text.textContent = 'Threshold Exceeded';
+      }
+    }
+
+    function updateSimulatorPreview() {
+      const select = document.getElementById('vehicle-select');
+      const customInput = document.getElementById('custom-plate-input');
+      const plate = (customInput && customInput.value.trim()) ? customInput.value.trim().toUpperCase() : select.value;
+      const contact = select.options[select.selectedIndex].dataset.contact;
+      const now = new Date();
+      const hhmm = now.toTimeString().slice(0, 5);
+
+      document.getElementById('sms-timestamp').textContent = 'Today, ' + hhmm;
+      document.getElementById('sms-vehicle-tag').textContent = 'Vehicle: ' + plate;
+      document.getElementById('sms-recipient-tag').textContent = 'Recipient: ' + contact;
+      document.getElementById('sms-body-text').textContent =
+        'This is a road safety alert. Your family member exceeded the speed limit today at ' + hhmm + ' / ' + currentZone +
+        '. Overspeeding puts their life and others at risk. Your care can help them drive safer. For safety resources: fas.gov.in/care';
+    }
+
+    function triggerSimulation() {
+      const select = document.getElementById('vehicle-select');
+      const customInput = document.getElementById('custom-plate-input');
+      const plate = (customInput && customInput.value.trim()) ? customInput.value.trim().toUpperCase() : select.value;
+      const contact = select.options[select.selectedIndex].dataset.contact;
+      const now = new Date();
+      const baseTime = now.toTimeString().slice(0, 8);
+      const dateStr = now.toISOString().slice(0, 10) + ' ' + baseTime;
+
+      document.getElementById('step-1-time').textContent = baseTime + '.102';
+      document.getElementById('step-2-time').textContent = baseTime + '.384';
+      document.getElementById('step-3-time').textContent = baseTime + '.641';
+      document.getElementById('step-4-time').textContent = baseTime + '.915';
+
+      const summary = document.getElementById('pipeline-summary');
+      const log = document.getElementById('telemetry-log');
+
+      if (currentSpeed <= currentLimit) {
+        summary.textContent = 'Compliant (' + currentSpeed + ' km/h) · No Alert Needed';
+        summary.className = 'font-mono text-mono-sm text-safe dark:text-dark-safe tabular-nums';
+        log.textContent = '[ANPR-CAM-04] Plate=' + plate.replace(/\s+/g, '') + ' · Speed=' + currentSpeed + 'km/h <= ' + currentLimit + 'km/h · Suppressed';
+        return;
+      }
+
+      summary.textContent = 'Dispatched · ' + plate + ' (' + currentZone + ')';
+      summary.className = 'font-mono text-mono-sm text-primary dark:text-dark-primary tabular-nums';
+      log.textContent = '[ANPR-CAM-04] Plate=' + plate.replace(/\s+/g, '') + ' · VAHAN=282ms · SMS-GW=202 Accepted';
+      updateSimulatorPreview();
+
+      let tierKey = 'Non-Penal';
+      let tierBadge = '<span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-safe-container dark:bg-dark-safe-container text-on-safe-container dark:text-dark-on-safe-container font-label text-label-sm">Non-Penal (₹0)</span>';
+      if (currentTier === 2) {
+        tierKey = '50% Concession';
+        tierBadge = '<span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-caution-container dark:bg-dark-caution-container text-on-caution-container dark:text-dark-on-caution-container font-label text-label-sm">50% Concession</span>';
+      } else if (currentTier === 3) {
+        tierKey = 'Standard Enforcement';
+        tierBadge = '<span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-alert-container dark:bg-dark-alert-container text-on-alert-container dark:text-dark-on-alert-container font-label text-label-sm">3rd+ Escalation</span>';
+      }
+
+      const tbody = document.getElementById('tracking-table-body');
+      const row = document.createElement('tr');
+      row.setAttribute('data-tier', tierKey);
+      row.setAttribute('data-status', 'Delivered');
+      row.className = 'bg-primary-container/20 dark:bg-dark-primary-container/20 hover:bg-surface dark:hover:bg-dark-surface transition-colors duration-state-change';
+      row.innerHTML =
+        '<td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">' + dateStr + '</td>' +
+        '<td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface dark:text-dark-on-surface font-medium tabular-nums">' + plate + '</td>' +
+        '<td class="px-4 py-3.5 font-body text-body-md text-on-surface dark:text-dark-on-surface">' + currentZone + '</td>' +
+        '<td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">' + contact + '</td>' +
+        '<td class="px-4 py-3.5">' + tierBadge + '</td>' +
+        '<td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Delivered</td>' +
+        '<td class="px-4 py-3.5 text-right"><a href="../fas-alert-detail/AlertDetail.html" class="font-label text-label-sm text-primary dark:text-dark-primary hover:underline">Inspect</a></td>';
+      tbody.insertBefore(row, tbody.firstChild);
+
+      const visibleCount = Array.from(tbody.querySelectorAll('tr')).filter(r => !r.hidden).length;
+      document.getElementById('table-row-count').textContent = 'Showing ' + visibleCount + ' records';
+    }
+
+    function jumpAndRunSimulation() {
+      const sim = document.getElementById('simulator');
+      if (sim) sim.scrollIntoView({ behavior: 'smooth' });
+      triggerSimulation();
+    }
+
+    function filterTable(filterKey, btn) {
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.className = 'filter-pill px-3 py-1.5 rounded-full border border-outline-variant dark:border-dark-outline-variant bg-surface-card dark:bg-dark-surface-card text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface-subtle dark:hover:bg-dark-surface-subtle font-label text-label-sm cursor-pointer';
+      });
+      btn.className = 'filter-pill px-3 py-1.5 rounded-full border border-primary dark:border-dark-primary bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary font-label text-label-sm cursor-pointer';
+
+      const rows = document.querySelectorAll('#tracking-table-body tr');
+      let count = 0;
+      rows.forEach(row => {
+        const tier = row.getAttribute('data-tier');
+        const status = row.getAttribute('data-status');
+        const show = filterKey === 'all' || tier === filterKey || status === filterKey;
+        row.hidden = !show;
+        if (show) count++;
+      });
+      document.getElementById('table-row-count').textContent = 'Showing ' + count + ' records';
+    }
+  </script>
+
+
+</body></html>
