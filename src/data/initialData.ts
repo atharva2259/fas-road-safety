@@ -213,6 +213,20 @@ export function getTierFromViolationCount(existingCount: number): {
   return { tier: 3, tierKey: '3rd+ Violation: Standard Enforcement' };
 }
 
+export function buildSmsParts(hhmm: string, zone: string): {
+  prefix: string;
+  highlight: string;
+  suffix: string;
+} {
+  return {
+    prefix: 'This is a road safety alert. ',
+    highlight: `Your family member exceeded the speed limit today at ${hhmm} near ${zone}.`,
+    suffix:
+      ' Overspeeding puts their life and others at risk. Your care can help them drive safer. For safety resources: fas-safety.in/care',
+  };
+}
+
 export function buildSmsBody(hhmm: string, zone: string): string {
-  return `This is a road safety alert. Your family member exceeded the speed limit today at ${hhmm} near ${zone}. Overspeeding puts their life and others at risk. Your care can help them drive safer. For safety resources: fas-safety.in/care`;
+  const parts = buildSmsParts(hhmm, zone);
+  return `${parts.prefix}${parts.highlight}${parts.suffix}`;
 }

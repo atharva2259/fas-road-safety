@@ -151,10 +151,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   To: +91 ••••• 4821
                 </span>
               </div>
-              <p className="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant bg-surface dark:bg-dark-surface-card p-3 rounded border border-outline-variant dark:border-dark-outline-variant text-pretty">
-                &ldquo;This is a road safety alert. Your family member exceeded the speed limit today
-                near Urban Arterial Road. Overspeeding puts their life and others at risk. Your care
-                can help them drive safer.&rdquo;
+              <p className="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant bg-surface dark:bg-dark-surface-card p-3 rounded border border-outline-variant dark:border-dark-outline-variant text-pretty leading-relaxed">
+                &ldquo;This is a road safety alert.{' '}
+                <mark className="bg-caution-container dark:bg-dark-caution-container text-on-caution-container dark:text-dark-on-caution-container font-semibold px-1 py-0.5 rounded-sm box-decoration-clone">
+                  Your family member exceeded the speed limit today near Urban Arterial Road.
+                </mark>{' '}
+                Overspeeding puts their life and others at risk. Your care can help them drive
+                safer.&rdquo;
               </p>
               <div className="flex items-center justify-between gap-2 pt-gutter-xs text-xs text-on-surface-muted dark:text-dark-on-surface-variant">
                 <span className="font-label text-label-sm text-on-safe-container dark:text-dark-on-safe-container bg-safe-container dark:bg-dark-safe-container px-2 py-0.5 rounded-sm">

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Edit3, MessageSquare, ShieldCheck } from 'lucide-react';
-import { buildSmsBody } from '../data/initialData';
+import { buildSmsParts } from '../data/initialData';
 import { DetectionRecord } from '../types/fas';
 
 interface AlertDetailViewProps {
@@ -315,9 +315,18 @@ export const AlertDetailView: React.FC<AlertDetailViewProps> = ({
                   {record.timeStr.slice(0, 5)} IST
                 </span>
               </div>
-              <p className="font-body text-body-md text-on-surface dark:text-dark-on-surface text-pretty">
-                {buildSmsBody(record.timeStr.slice(0, 5), record.zone)}
-              </p>
+              {(() => {
+                const smsParts = buildSmsParts(record.timeStr.slice(0, 5), record.zone);
+                return (
+                  <p className="font-body text-body-md text-on-surface dark:text-dark-on-surface text-pretty leading-relaxed">
+                    {smsParts.prefix}
+                    <mark className="bg-caution-container dark:bg-dark-caution-container text-on-caution-container dark:text-dark-on-caution-container font-semibold px-1 py-0.5 rounded-sm box-decoration-clone">
+                      {smsParts.highlight}
+                    </mark>
+                    {smsParts.suffix}
+                  </p>
+                );
+              })()}
             </div>
           </article>
 

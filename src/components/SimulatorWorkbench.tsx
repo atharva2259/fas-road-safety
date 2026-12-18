@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowDown,
+  ArrowRight,
   Calculator,
   Camera,
   CheckCircle2,
@@ -12,7 +14,7 @@ import {
   Video,
 } from 'lucide-react';
 import {
-  buildSmsBody,
+  buildSmsParts,
   DEPLOYMENT_ZONES,
   getTierFromViolationCount,
   VEHICLE_PRESETS,
@@ -1318,60 +1320,92 @@ export const SimulatorWorkbench: React.FC<SimulatorWorkbenchProps> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-sm">
-            {steps.map((step) => {
+          <div
+            className="flex flex-col md:flex-row lg:flex-col xl:flex-row items-stretch gap-1.5"
+            role="list"
+            aria-label="4-stage verification workflow"
+          >
+            {steps.map((step, index) => {
               const isDone = step.status === 'completed';
               const isActive = step.status === 'running';
+              const nextStep = steps[index + 1];
+              const isConnectorDone = isDone && nextStep?.status === 'completed';
+              const isConnectorActive = isDone && nextStep?.status === 'running';
+
               return (
-                <div
-                  key={step.id}
-                  className={`border rounded p-3 flex flex-col justify-between gap-gutter-xs transition-colors duration-state-change ${
-                    isDone
-                      ? 'border-safe/30 dark:border-dark-safe/40 bg-safe-container/50 dark:bg-dark-safe-container/40'
-                      : isActive
-                        ? 'border-primary/40 dark:border-dark-primary/50 bg-primary-container/50 dark:bg-dark-primary-container/40'
-                        : 'border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`font-mono text-mono-sm ${
-                        isDone
-                          ? 'text-on-safe-container dark:text-dark-on-safe-container'
-                          : isActive
-                            ? 'text-primary dark:text-dark-primary'
-                            : 'text-on-surface-muted dark:text-dark-on-surface-variant'
+                <React.Fragment key={step.id}>
+                  <div
+                    role="listitem"
+                    className={`flex-1 min-w-0 border rounded p-3 xl:px-2.5 flex flex-col justify-between gap-gutter-xs transition-colors duration-state-change ${
+                      isDone
+                        ? 'border-safe/30 dark:border-dark-safe/40 bg-safe-container/50 dark:bg-dark-safe-container/40'
+                        : isActive
+                          ? 'border-primary/40 dark:border-dark-primary/50 bg-primary-container/50 dark:bg-dark-primary-container/40'
+                          : 'border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span
+                        className={`font-mono text-mono-sm tabular-nums ${
+                          isDone
+                            ? 'text-on-safe-container dark:text-dark-on-safe-container'
+                            : isActive
+                              ? 'text-primary dark:text-dark-primary'
+                              : 'text-on-surface-muted dark:text-dark-on-surface-variant'
+                        }`}
+                      >
+                        0{step.id}
+                      </span>
+                      {isDone ? (
+                        <CheckCircle2
+                          className="w-4 h-4 text-safe dark:text-dark-safe shrink-0"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      ) : isActive ? (
+                        <Loader2
+                          className="w-4 h-4 text-primary dark:text-dark-primary animate-spin shrink-0"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <Clock
+                          className="w-4 h-4 text-on-surface-muted dark:text-dark-on-surface-variant shrink-0"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+                    <span className="font-label text-label-lg text-on-surface dark:text-dark-on-surface leading-snug">
+                      {step.label}
+                    </span>
+                    <span className="font-mono text-[11px] text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">
+                      {step.timestamp}
+                    </span>
+                  </div>
+
+                  {nextStep && (
+                    <div
+                      aria-hidden="true"
+                      className={`flex items-center justify-center shrink-0 py-0.5 md:py-0 lg:py-0.5 xl:py-0 transition-colors duration-state-change ${
+                        isConnectorDone
+                          ? 'text-safe dark:text-dark-safe'
+                          : isConnectorActive
+                            ? 'text-primary dark:text-dark-primary animate-pulse'
+                            : 'text-outline dark:text-dark-outline'
                       }`}
                     >
-                      0{step.id}
-                    </span>
-                    {isDone ? (
-                      <CheckCircle2
-                        className="w-4 h-4 text-safe dark:text-dark-safe"
-                        strokeWidth={1.75}
-                        aria-hidden="true"
+                      <ArrowRight
+                        className="hidden md:block lg:hidden xl:block w-4 h-4"
+                        strokeWidth={2}
                       />
-                    ) : isActive ? (
-                      <Loader2
-                        className="w-4 h-4 text-primary dark:text-dark-primary animate-spin"
-                        strokeWidth={1.75}
-                        aria-hidden="true"
+                      <ArrowDown
+                        className="block md:hidden lg:block xl:hidden w-4 h-4"
+                        strokeWidth={2}
                       />
-                    ) : (
-                      <Clock
-                        className="w-4 h-4 text-on-surface-muted dark:text-dark-on-surface-variant"
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
-                    )}
-                  </div>
-                  <span className="font-label text-label-lg text-on-surface dark:text-dark-on-surface leading-snug">
-                    {step.label}
-                  </span>
-                  <span className="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-                    {step.timestamp}
-                  </span>
-                </div>
+                    </div>
+                  )}
+                </React.Fragment>
               );
             })}
           </div>
@@ -1415,9 +1449,18 @@ export const SimulatorWorkbench: React.FC<SimulatorWorkbenchProps> = ({
                 Today, {smsSentTime}
               </span>
             </div>
-            <p className="font-body text-body-sm text-on-surface dark:text-dark-on-surface text-pretty">
-              {buildSmsBody(smsSentTime, smsZone)}
-            </p>
+            {(() => {
+              const smsParts = buildSmsParts(smsSentTime, smsZone);
+              return (
+                <p className="font-body text-body-sm text-on-surface dark:text-dark-on-surface text-pretty leading-relaxed">
+                  {smsParts.prefix}
+                  <mark className="bg-caution-container dark:bg-dark-caution-container text-on-caution-container dark:text-dark-on-caution-container font-semibold px-1 py-0.5 rounded-sm box-decoration-clone">
+                    {smsParts.highlight}
+                  </mark>
+                  {smsParts.suffix}
+                </p>
+              );
+            })()}
             <div className="mt-gutter-sm pt-gutter-sm border-t border-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
                 Vehicle: {smsPlate}
